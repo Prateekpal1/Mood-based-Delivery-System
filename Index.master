@@ -1,0 +1,409 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeFile="Index.master.cs" Inherits="Index" %>
+
+<!DOCTYPE html>
+
+<html>
+<head runat="server">
+    <meta charset="utf-8" />
+    <title>Foodie Feels - Mood Based Food Order and Delivery</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Order food based on your mood! Discover personalized meal recommendations and get them delivered fast and fresh." />
+    <meta name="keywords" content="Mood Based Food, Food Delivery, Emotion Based Order, Personalized Meals, Online Food Ordering, Mood Meals" />
+    <meta name="Prateek" content="Foodie Feels" />
+    <meta name="email" content="prateekpal591@gmail.com" />
+    <meta name="website" content="https://foodiefeels.in/" />
+    <meta name="Version" content="v1.0.0" />
+    <!-- favicon -->
+    <link rel="shortcut icon" href="assets/images/favicon.ico" />
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.3.0/fonts/remixicon.css" rel="stylesheet">
+
+    <link href="https://cdn.materialdesignicons.com/5.4.55/css/materialdesignicons.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" />
+    <!-- Css -->
+    <link href="assets/libs/tiny-slider/tiny-slider.css" rel="stylesheet">
+    <!-- Bootstrap Css -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/tiny-slider/2.9.4/tiny-slider.css" rel="stylesheet" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/tiny-slider/2.9.4/min/tiny-slider.js"></script>
+
+   <link href="assets/css/bootstrap.min.css" rel="stylesheet" type="text/css" />
+<link href="assets/libs/remixicon/fonts/remixicon.css" rel="stylesheet" type="text/css" />
+<link href="assets/css/style.min.css" rel="stylesheet" type="text/css" />
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+
+<style>
+.social-icons {
+    display: flex;
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.icon-circle {
+    width: 40px;
+    height: 40px;
+    background-color:#f7f2ed;
+    color:#ef5e2b;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.4s ease, color 0.4s ease;
+    cursor: pointer;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+.icon-circle::after {
+    content: '';
+    position: absolute;
+    width: 150%;
+    height: 150%;
+    color:#f7f2ed;
+    background-color: #ef5e2b;
+    top: 100%;
+    left: -25%;
+    border-radius: 50%;
+    transition: 0.6s ease;
+    z-index: 0;
+}
+
+.icon-circle:hover::after {
+    top: -25%;
+}
+
+.icon-circle i {
+    position: relative;
+    z-index: 1;
+    transition: color 0.4s ease;
+}
+
+.icon-circle:hover i {
+    color: #f7f2ed;
+}
+
+</style>
+
+    <asp:ContentPlaceHolder ID="head" runat="server">
+    </asp:ContentPlaceHolder>
+</head>
+<body>
+    <form id="form1" runat="server">
+    <div>
+         <!-- Loader -->
+         <div id="preloader">
+            <div id="status">
+                <div class="spinner">
+                    <div class="double-bounce1"></div>
+                    <div class="double-bounce2"></div>
+                </div>
+            </div>
+        </div> 
+        <!-- Loader -->
+        
+        <!-- Navbar STart -->
+        <header id="topnav" class="defaultscroll sticky bg-white">
+            <div class="container">
+                <!-- Logo container-->
+                <span class="logo inline-flex">
+                    <a href="Index.aspx" class="logo-name">
+                        <img src="assets/images/logo (2).png" class="logo-light-mode" alt="">
+                        <img src="assets/images/logo (2).png" class="logo-dark-mode" alt="">
+                    </a>
+
+                    <a href="#" class="menu-location" data-bs-toggle="modal" data-bs-target="#SearchLocation">
+                        <span class="btn btn-icon btn-sm btn-primary btn-pills d-sm-none d-inline-flex fs-6"><i class="ri-map-pin-line"></i></span>
+                        <span class="d-none d-sm-inline-flex align-items-center">
+                            <span class="btn btn-icon btn-sm btn-primary btn-pills fs-6"><i class="ri-map-pin-line"></i></span>
+                            <span class="ms-1">Location</span>
+                        </span>
+                    </a>
+                </span>
+                <!-- End Logo container-->
+         
+                <div class="menu-extras">
+                    <div class="menu-item">
+                        <!-- Mobile menu toggle-->
+                        <a class="navbar-toggle" id="isToggle" onclick="toggleMenu()">
+                            <div class="lines">
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                            </div>
+                        </a>
+                        <!-- End mobile menu toggle-->
+                    </div>
+                </div>
+
+              <!--Login button Start-->
+<ul class="buy-button list-inline mb-0">
+    <li class="list-inline-item mb-0">
+        <div class="dropdown">
+            <button type="button" class="btn btn-icon btn-sm btn-pills btn-primary fs-6 dropdown-toggle" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><i class="ri-shopping-cart-line"></i></button>
+            <div class="dropdown-menu dd-menu dropdown-menu-end bg-white shadow rounded border-0 mt-3 p-4" style="width: 300px;">
+                <div class="pb-4">
+                    <a href="javascript:void(0)" class="d-flex align-items-center">
+                        <img src="assets/images/dishes/chicken-nuggets-with-french-fries.jpg" class="shadow rounded" style="max-height: 64px;" alt="">
+                        <div class="flex-1 text-start ms-3">
+                            <h6 class="text-dark fw-normal mb-0">Chicken with French Fries</h6>
+                            <p class="text-muted text-sm mb-0">₹119 × 2</p>
+                        </div>
+                        <h6 class="text-dark fw-normal mb-0">₹238</h6>
+                    </a>
+
+                    <a href="javascript:void(0)" class="d-flex align-items-center mt-4">
+                        <img src="assets/images/dishes/farfalle-pasta-with-meatballs.jpg" class="shadow rounded" style="max-height: 64px;" alt="">
+                        <div class="flex-1 text-start ms-3">
+                            <h6 class="text-dark fw-normal mb-0">Pasta with Meatballs</h6>
+                            <p class="text-muted text-sm mb-0">₹99 × 1</p>
+                        </div>
+                        <h6 class="text-dark fw-normal mb-0">₹99</h6>
+                    </a>
+
+                    <a href="javascript:void(0)" class="d-flex align-items-center mt-4">
+                        <img src="assets/images/dishes/delicious-burger.jpg" class="shadow rounded" style="max-height: 64px;" alt="">
+                        <div class="flex-1 text-start ms-3">
+                            <h6 class="text-dark fw-normal mb-0">Flavor Fresh Burgers</h6>
+                            <p class="text-muted text-sm mb-0">₹49 × 2</p>
+                        </div>
+                        <h6 class="text-dark fw-normal mb-0">₹98</h6>
+                    </a>
+                </div>
+
+                <div class="d-flex align-items-center justify-content-between pt-3 border-top">
+                    <h6 class="text-dark fw-normal mb-0">Total (₹):</h6>
+                    <h6 class="text-dark fw-normal mb-0">₹435</h6>
+                </div>
+
+                <div class="mt-2 text-center">
+                    <a href="javascript:void(0)" class="btn btn-sm btn-primary w-100 me-2">View Cart</a>
+                </div>
+                <p class="text-muted text-sm text-start mt-1 mb-0">*T&C Apply</p>
+            </div>
+        </div>
+    </li>
+
+    <!-- Profile Dropdown -->
+    <li class="list-inline-item mb-0">
+        <div class="dropdown dropdown-primary">
+            <button type="button" class="btn btn-icon btn-sm btn-pills btn-primary dropdown-toggle" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                <img src="assets/images/client/1.jpg" class="img-fluid" alt="">
+            </button>
+            <div class="dropdown-menu dd-menu dropdown-menu-end bg-white text-uppercase shadow rounded border-0 mt-3 py-3" style="width: 200px;">
+                <div class="d-flex align-items-center px-3">
+                    <img src="assets/images/client/1.jpg" class="rounded-pill avatar avatar-md-sm img-thumbnail shadow" alt="">
+                    <div class="ms-2">
+                        <a href="#" class="text-dark primary fw-normal text-xs mb-0">Calvin Carlo</a>
+                        <p class="text-muted text-xs mb-0">My Account</p>
+                    </div>
+                </div>
+
+                <div class="mt-2">
+                    <a class="dropdown-item d-flex align-items-center text-dark" href="#"><i class="ri-user-line fs-6 align-middle me-1"></i> Account</a>
+                    <a class="dropdown-item d-flex align-items-center text-dark" href="#"><i class="ri-list-ordered fs-6 align-middle me-1"></i> Order History</a>
+                    <a class="dropdown-item d-flex align-items-center text-dark" href="#"><i class="ri-settings-3-line fs-6 align-middle me-1"></i> Setting</a>
+                    <div class="dropdown-divider my-3 border-top"></div>
+                    <a class="dropdown-item d-flex align-items-center text-dark" href="#"><i class="ri-logout-circle-r-line fs-6 align-middle me-1"></i> Logout</a>
+                </div>
+            </div>
+        </div>
+    </li>
+</ul>
+<!--Login button End-->
+
+
+                <div id="navigation">
+                    <!-- Navigation Menu-->
+                    <ul class="navigation-menu nav-right">
+                        <li><a href="Index.aspx" class="sub-menu-item">Home</a></li>
+                        <li><a href="Menu.aspx" class="sub-menu-item">Menu</a></li>
+                        <li><a href="offers.aspx" class="sub-menu-item">Offers<sup style="color:orangered">New</sup></a></li>
+
+<li class="has-submenu parent-menu-item">
+    <a href="javascript:void(0)">Choose Moods</a><span class="menu-arrow"></span>
+
+    <ul class="submenu">
+        <asp:Repeater ID="rptMoods" runat="server">
+            <ItemTemplate>
+                <li>
+                    <a href='mood-dishes.aspx?mood=<%# Eval("MoodId") %>' class="sub-menu-item d-flex align-items-center">
+                        <!-- Mood Image (Small Circle) -->
+                        <img src='<%# Eval("MoodImage") %>' alt='<%# Eval("MoodName") %>' 
+                             class="rounded-circle me-2" style="width:15px; height:15px; object-fit:cover;">
+
+                        <!-- Mood Name -->
+                        <span><%# Eval("MoodName") %></span>
+                    </a>
+                </li>
+            </ItemTemplate>
+        </asp:Repeater>
+    </ul>
+</li>
+
+
+                        <li><a href="signUp.aspx" class="sub-menu-item">Signup</a></li>
+<%--                        <li><a href="Help.aspx" class="sub-menu-item">Help & Support</a></li>--%>
+                        <li><a href="Contact.aspx" class="sub-menu-item">Contact Us</a></li>
+                    </ul>
+                    <!--end navigation menu-->
+                </div><!--end navigation-->
+            </div><!--end container-->
+        </header><!--end header-->
+        <!-- Navbar End -->
+
+      <div class="modal fade" id="SearchLocation" data-bs-keyboard="false" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header p-4">
+                <h1 class="modal-title fw-medium fs-5" id="staticBackdropLabel">Select location</h1>
+                <button type="button" class="btn btn-icon btn-close shadow-none" data-bs-dismiss="modal" id="close-modal">
+                    <i class="ri-close-line fs-4 text-dark"></i>
+                </button>
+            </div>
+            <div class="modal-body p-4">
+                <div class="text-center subcribe-form">
+                    <form>
+                        <div class="form-icon position-relative">
+                            <i class="ri-search-line icons fs-5"></i>
+                            <input type="text" id="LocationName" name="name" class="form-control shadow rounded-pill text-sm bg-white-color ps-5" required="" placeholder="Search Kanpur area">
+                        </div>
+                    </form>
+                </div>
+
+                <div class="mt-4">
+                    <ul class="list-unstyled mb-0">
+                        <li><a href="#" class="text-dark fw-normal h5 d-flex justify-content-between align-items-center"><span>Swaroop Nagar</span> <i class="ri-arrow-right-s-line"></i></a></li>
+                        <li class="border-top mt-3 pt-3"><a href="#" class="text-dark fw-normal h5 d-flex justify-content-between align-items-center"><span>Kakadeo</span> <i class="ri-arrow-right-s-line"></i></a></li>
+                        <li class="border-top mt-3 pt-3"><a href="#" class="text-dark fw-normal h5 d-flex justify-content-between align-items-center"><span>Kidwai Nagar</span> <i class="ri-arrow-right-s-line"></i></a></li>
+                        <li class="border-top mt-3 pt-3"><a href="#" class="text-dark fw-normal h5 d-flex justify-content-between align-items-center"><span>Govind Nagar</span> <i class="ri-arrow-right-s-line"></i></a></li>
+                        <li class="border-top mt-3 pt-3"><a href="#" class="text-dark fw-normal h5 d-flex justify-content-between align-items-center"><span>Ratan Lal Nagar</span> <i class="ri-arrow-right-s-line"></i></a></li>
+                        <li class="border-top mt-3 pt-3"><a href="#" class="text-dark fw-normal h5 d-flex justify-content-between align-items-center"><span>Shastri Nagar</span> <i class="ri-arrow-right-s-line"></i></a></li>
+                        <li class="border-top mt-3 pt-3"><a href="#" class="text-dark fw-normal h5 d-flex justify-content-between align-items-center"><span>Yashoda Nagar</span> <i class="ri-arrow-right-s-line"></i></a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+        <asp:ContentPlaceHolder id="ContentPlaceHolder1" runat="server"> </asp:ContentPlaceHolder>
+
+
+         <!-- Footer Start -->
+        <footer class="footer">    
+            <div class="container">
+                <div class="row">
+                    <div class="col-12">
+                        <div class="footer-py-60">
+                            <div class="row g-4">
+                                <div class="col-lg-5 col-12">
+                                    <a href="#" class="logo-footer">
+                                        <img src="assets/images/logo (2).png" alt="">
+                                    </a>
+                                 <p class="mt-4">
+Enjoy flexible and timely delivery designed to match your mood—whether you're craving comfort food, celebrating with sweets, or need a quick meal fix, we've got the perfect dish, delivered just when you need it.
+</p>
+             
+<div class="social-icons">
+    <div class="icon-circle"><i class="fab fa-instagram"></i></div>
+    <div class="icon-circle"><i class="fab fa-youtube"></i></div>
+    <div class="icon-circle"><i class="fab fa-whatsapp"></i></div>
+</div>
+                                </div><!--end col-->
+                        
+                                <div class="col-lg-2 col-md-4 col-12">
+                                    <h5 class="footer-head">Know More</h5>
+                                    <ul class="list-unstyled footer-list mt-4">
+                                        <li><a href="Index.aspx" class="text-foot"><i class="ri-arrow-right-s-fill"></i>Home</a></li>
+                                        <li><a href="Menu.aspx" class="text-foot"><i class="ri-arrow-right-s-fill"></i> Services</a></li>
+                                        <li><a href="Offers.aspx" class="text-foot"><i class="ri-arrow-right-s-fill"></i> Offers</a></li>
+                                        <li><a href="Contact.aspx" class="text-foot"><i class="ri-arrow-right-s-fill"></i> Contact Us</a></li>
+                                    </ul>
+                                </div><!--end col-->
+
+                                <div class="col-lg-5 col-md-8 col-12">
+                                    <div class="row g-4">
+                                        <div class="col-md-6 col-12">
+                                            <h5 class="footer-head">Follow us on</h5>
+                                            <ul class="list-unstyled footer-list mt-4">
+                                                <li><a href="#" target="_blank" class="text-foot"><i class="ri-arrow-right-s-fill"></i> Linkedin</a></li>
+                                                <li><a href="#" target="_blank" class="text-foot"><i class="ri-arrow-right-s-fill"></i> Facebook</a></li>
+                                                <li><a href="#" target="_blank" class="text-foot"><i class="ri-arrow-right-s-fill"></i> Instagram</a></li>
+                                                <li><a href="#" target="_blank" class="text-foot"><i class="ri-arrow-right-s-fill"></i> Twitter</a></li>
+                                            </ul>
+                                        </div><!--end col-->
+            
+                                       <div class="col-md-6 col-12">
+    <h5 class="footer-head">Contact Us</h5>
+    <ul class="list-unstyled footer-list mt-4">
+        <li class="d-flex align-items-center">
+            <i class="ri-mail-line fw-normal fs-4 text-primary"></i>
+            <span class="ms-2">
+                <small class="d-block">Need help or have suggestions?</small>
+                <a href="mailto:prateekpal591@gmail.com" class="text-white">prateekpal591@gmail.com</a>
+            </span>
+        </li>
+
+        <li class="d-flex align-items-center mt-3">
+            <i class="ri-map-pin-line fw-normal fs-4 text-primary"></i>
+            <span class="ms-2">
+                <small class="d-block">Mood Kitchen HQ</small>
+                <span class="text-white">Yashoda Nagar, Kanpur</span>
+            </span>
+        </li>
+
+        <li class="d-flex align-items-center mt-3">
+            <i class="ri-phone-line fw-normal fs-4 text-primary"></i>
+            <span class="ms-2">
+                <small class="d-block">Order Support: 9AM - 11PM</small>
+                <a href="tel:+916307180592" class="text-white">+91 63071 80592</a>
+            </span>
+        </li>
+    </ul>
+</div><!--end col-->
+
+                                    </div>
+                                </div>
+                            </div><!--end row-->
+                        </div>
+                    </div><!--end col-->
+                </div><!--end row-->
+            </div><!--end container-->
+
+            <div class="footer-py-30 footer-bar">
+                <div class="container text-center">
+                    <div class="row align-items-center">
+                        <div class="col-md-8">
+                            <div class="text-md-start">
+                              <p class="mb-0">© <script>document.write(new Date().getFullYear())</script> Foodie Feels. Designed with <i class="ri-heart-fill text-danger"></i> by <a href="mailto:prateekpal591@gmail.com" class="text-reset">Prateek Pal</a>.</p>
+
+                            </div>
+                        </div><!--end col-->
+
+                        <div class="col-md-4">
+                            <ul class="list-unstyled footer-list terms-service text-md-end mb-0">
+                                <li class="list-inline-item mb-0"><a href="javascript:void(0)" class="text-foot me-2"><i class="ri-arrow-right-s-fill"></i> Privacy</a></li>
+                                <li class="list-inline-item mb-0"><a href="javascript:void(0)" class="text-foot me-2"><i class="ri-arrow-right-s-fill"></i> Terms</a></li>
+                                <li class="list-inline-item mb-0"><a href="SignIn.aspx" class="text-foot me-2"><i class="ri-arrow-right-s-fill"></i> Login</a></li>
+                            </ul>
+                        </div><!--end col-->
+                    </div><!--end row-->
+                </div><!--end container-->
+            </div>
+        </footer><!--end footer-->
+        <!-- Footer End -->
+
+        <!-- Back to top -->
+        <a href="#" onclick="topFunction()" id="back-to-top" class="back-to-top fs-5"><i class="ri-arrow-up-s-fill align-middle"></i></a>
+        <!-- Back to top -->
+    </div>
+          <!-- Javascript -->
+  <script src="assets/libs/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/libs/tiny-slider/min/tiny-slider.js"></script>
+  <script src="assets/js/plugins.init.js"></script><!--Note: All init js like tiny slider, counter, countdown, maintenance, lightbox, gallery, swiper slider, aos animation etc.-->
+  <script src="assets/js/app.js"></script><!--Note: All important javascript like page loader, menu, sticky menu, menu-toggler, one page menu etc. -->
+    </form>
+</body>
+</html>
